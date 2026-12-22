@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Xavotsav '27 | Coming Soon | St. Xavier's College, Kolkata</title>
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Ccircle cx='110' cy='110' r='86'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect x='20' y='20' width='180' height='180' fill='%231E82B8'/%3E%3Cpath d='M64 20L158 20L140 198L78 198Z' fill='%23F0904C'/%3E%3Cpath d='M86 20L136 20L122 196L94 196Z' fill='%23FDD363'/%3E%3C/g%3E%3Cpath d='M20 198C16 160 40 144 62 153C75 158 84 155 94 140C102 128 106 116 110 105C120 64 138 42 156 50C178 60 192 78 210 94C184 110 162 108 148 92C136 78 124 82 116 106C110 128 105 149 90 162C76 174 60 170 46 166C32 162 24 178 20 198Z' fill='%23221138'/%3E%3Cpath d='M62 88C78 84 94 94 106 105C116 113 138 122 172 127C144 131 118 125 104 115C92 106 78 94 62 88Z' fill='%23221138'/%3E%3Ccircle cx='95' cy='139' r='8.6' fill='%232BC4F3'/%3E%3Ccircle cx='171' cy='86' r='9.6' fill='%23FDE786'/%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+
+                        sunset: {
+                            champagne: '#FDE786',
+                            yellow:    '#FDD363',
+                            amber:     '#FDBE57',
+                            gOrange:   '#FDA447',
+                            peach:     '#FCA85C',
+                            apricot:   '#F7AD6A',
+                            burnt:     '#F0904C',
+                            terracotta:'#D7795E',
+                            rose:      '#C28187',
+                            lavender:  '#A97193',
+
+                            ground:    '#331D22',
+                            panel:     '#3C2328',
+                            line:      '#6B3E44'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['"Cinzel"', 'Georgia', 'serif'],
+                        serif:   ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans:    ['"Plus Jakarta Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+
+        :root {
+            --champagne:  #FDE786;
+            --yellow:     #FDD363;
+            --amber:      #FDBE57;
+            --g-orange:   #FDA447;
+            --peach:      #FCA85C;
+            --apricot:    #F7AD6A;
+            --burnt:      #F0904C;
+            --terracotta: #D7795E;
+            --rose:       #C28187;
+            --lavender:   #A97193;
+
+            --ground:     #331D22;
+            --panel:      #3C2328;
+            --line:       rgba(215, 121, 94, 0.34);
+            --line-soft:  rgba(194, 129, 135, 0.24);
+            --ease-out:   cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            background-color: var(--ground);
+            color: var(--champagne);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            cursor: default;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        button, a, [role="button"] {
+            cursor: pointer;
+        }
+
+        #cosmos-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 50;
+            pointer-events: none;
+        }
+
+        .poster-shell {
+            position: relative;
+            min-height: 100dvh;
+            width: 100%;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 14px;
+        }
+
+        @media (min-width: 640px) {
+            .poster-shell {
+                padding: 24px;
+            }
+        }
+
+        .poster-frame {
+            position: relative;
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid var(--line);
+            border-radius: 0;
+            overflow: hidden;
+            background-color: var(--ground);
+        }
+
+        .corner-tick {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            pointer-events: none;
+            z-index: 10;
+        }
+        .corner-tl { top: 8px; left: 8px; border-top: 1px solid var(--amber); border-left: 1px solid var(--amber); }
+        .corner-tr { top: 8px; right: 8px; border-top: 1px solid var(--amber); border-right: 1px solid var(--amber); }
+        .corner-bl { bottom: 8px; left: 8px; border-bottom: 1px solid var(--rose); border-left: 1px solid var(--rose); }
+        .corner-br { bottom: 8px; right: 8px; border-bottom: 1px solid var(--rose); border-right: 1px solid var(--rose); }
+
+        #poster-engraving {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 1;
+            will-change: transform;
+        }
+
+        .quiet-action {
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--apricot);
+            background: transparent;
+            border: none;
+            padding: 0 6px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            transition: color 0.14s ease;
+        }
+
+        .quiet-action:hover {
+            color: var(--champagne);
+        }
+
+        .hairline-btn {
+            min-height: 44px;
+            min-width: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--line);
+            border-radius: 0;
+            background-color: var(--panel);
+            color: var(--champagne);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            transition: border-color 0.14s ease, color 0.14s ease;
+        }
+
+        .hairline-btn:hover {
+            border-color: var(--amber);
+            color: var(--yellow);
+        }
+
+        #intro-preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background-color: var(--ground);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.45s var(--ease-out);
+            overflow: hidden;
+        }
+
+        #preloader-stars-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        #loader-logo-actor {
+            position: relative;
+            z-index: 2;
+            width: 210px;
+            height: 210px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            will-change: transform, opacity;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        #loader-caption {
+            position: relative;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        @keyframes logoPulsate {
+            0%, 100% { transform: scale(1); }
+            50%      { transform: scale(1.06); }
+        }
+        .logo-pulsating {
+            animation: logoPulsate 1.15s ease-in-out infinite;
+        }
+
+        .mask-ribbon-path {
+            stroke-dasharray: 470;
+            stroke-dashoffset: 470;
+            transition: stroke-dashoffset 0.65s var(--ease-out);
+        }
+        .step-1-active .mask-ribbon-path {
+            stroke-dashoffset: 0;
+        }
+
+        .mask-cross-path {
+            stroke-dasharray: 260;
+            stroke-dashoffset: 260;
+            transition: stroke-dashoffset 0.5s var(--ease-out);
+        }
+        .step-2-active .mask-cross-path {
+            stroke-dashoffset: 0;
+        }
+
+        .loader-disc-group {
+            transform-origin: 110px 110px;
+            transform: scale(1.38);
+            opacity: 0;
+            transition: transform 0.45s var(--ease-out), opacity 0.35s ease;
+        }
+        .step-3-active .loader-disc-group {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .loader-dot {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .step-3-active .loader-dot {
+            opacity: 1;
+        }
+
+        .editorial-modal-box {
+            background-color: var(--panel);
+            border: 1px solid var(--terracotta);
+            border-radius: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
+
+    <div id="intro-preloader" role="dialog" aria-label="Xavotsav 27 Loading Screen">
+        <canvas id="preloader-stars-canvas" aria-hidden="true"></canvas>
+
+        <div id="loader-logo-actor">
+            <div id="loader-svg-inner" class="w-full h-full flex items-center justify-center">
+
+                <svg id="loader-logo-svg" width="210" height="210" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                        <clipPath id="loader-disc-clip">
+                            <circle cx="110" cy="110" r="86" />
+                        </clipPath>
+
+                        <mask id="ribbon-reveal-mask">
+                            <path
+                                d="M 20 198 C 18 160, 44 146, 66 155 C 84 162, 95 144, 105 122 C 115 98, 124 66, 142 52 C 160 40, 184 64, 212 94"
+                                stroke="#FFFFFF"
+                                stroke-width="64"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                fill="none"
+                                class="mask-ribbon-path"
+                            />
+                        </mask>
+
+                        <mask id="cross-reveal-mask">
+                            <path
+                                d="M 60 88 C 84 95, 110 112, 174 128"
+                                stroke="#FFFFFF"
+                                stroke-width="36"
+                                stroke-linecap="round"
+                                fill="none"
+                                class="mask-cross-path"
+                            />
+                        </mask>
+                    </defs>
+
+                    <g class="loader-disc-group">
+                        <g clip-path="url(#loader-disc-clip)">
+                            <rect x="20" y="20" width="180" height="180" fill="#1E82B8" />
+                            <path d="M 20 22 L 82 22 L 70 198 L 20 198 Z" fill="#176999" opacity="0.88" />
+                            <path d="M 146 92 L 200 92 L 198 198 L 130 198 Z" fill="#176999" opacity="0.84" />
+                            <path d="M 64 20 L 158 20 L 140 198 L 78 198 Z" fill="#F0904C" opacity="0.98" />
+                            <path d="M 86 20 L 136 20 L 122 196 L 94 196 Z" fill="#FDD363" opacity="0.86" />
+                            <path d="M 70 36 L 116 30 L 104 176 L 74 170 Z" fill="#FDA447" opacity="0.7" />
+                        </g>
+                        <circle cx="110" cy="110" r="86" stroke="#F7AD6A" stroke-width="1.5" />
+                    </g>
+
+                    <g mask="url(#ribbon-reveal-mask)">
+                        <path
+                            d="M 20 198
+                               C 16 160, 40 144, 62 153
+                               C 75 158, 84 155, 94 140
+                               C 102 128, 106 116, 110 105
+                               C 120 64, 138 42, 156 50
+                               C 178 60, 192 78, 210 94
+                               C 184 110, 162 108, 148 92
+                               C 136 78, 124 82, 116 106
+                               C 110 128, 105 149, 90 162
+                               C 76 174, 60 170, 46 166
+                               C 32 162, 24 178, 20 198 Z"
+                            fill="#221138"
+                        />
+                    </g>
+
+                    <g mask="url(#cross-reveal-mask)">
+                        <path
+                            d="M 62 88
+                               C 78 84, 94 94, 106 105
+                               C 116 113, 138 122, 172 127
+                               C 144 131, 118 125, 104 115
+                               C 92 106, 78 94, 62 88 Z"
+                            fill="#221138"
+                        />
+                    </g>
+
+                    <circle cx="83" cy="154" r="3.6" fill="#2BC4F3" class="loader-dot" />
+                    <circle cx="95" cy="139" r="8.6" fill="#2BC4F3" class="loader-dot" />
+                    <circle cx="104" cy="122" r="5.2" fill="#2BC4F3" class="loader-dot" />
+
+                    <circle cx="155" cy="79" r="4.6" fill="#FDE786" class="loader-dot" />
+                    <circle cx="171" cy="86" r="9.6" fill="#FDD363" class="loader-dot" />
+                    <circle cx="188" cy="91" r="5.6" fill="#FDE786" class="loader-dot" />
+                </svg>
+            </div>
+        </div>
+
+        <div id="loader-caption" class="text-center mt-5 px-4">
+            <p class="font-display text-xl sm:text-2xl font-semibold tracking-[0.26em] text-sunset-champagne uppercase">
+                XAVOTSAV '27
+            </p>
+            <p class="text-[11px] font-medium uppercase tracking-[0.22em] text-sunset-rose mt-1.5">
+                22 & 23 January 2027
+            </p>
+        </div>
+    </div>
+
+    <div class="poster-shell">
+        <div class="poster-frame">
+
+            <span class="corner-tick corner-tl" aria-hidden="true"></span>
+            <span class="corner-tick corner-tr" aria-hidden="true"></span>
+            <span class="corner-tick corner-bl" aria-hidden="true"></span>
+            <span class="corner-tick corner-br" aria-hidden="true"></span>
+
+            <div id="poster-engraving" aria-hidden="true">
+                <svg class="w-[min(92vw,760px)] h-auto opacity-45" viewBox="0 0 760 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+                    <circle cx="380" cy="280" r="248" stroke="#A97193" stroke-width="0.9" stroke-dasharray="4 7" />
+                    <circle cx="380" cy="280" r="196" stroke="#C28187" stroke-width="0.85" />
+                    <ellipse cx="380" cy="280" rx="330" ry="96" stroke="#D7795E" stroke-width="0.9" transform="rotate(-14 380 280)" />
+                    <ellipse cx="380" cy="280" rx="318" ry="84" stroke="#F0904C" stroke-width="0.65" opacity="0.7" transform="rotate(11 380 280)" />
+
+                    <line x1="380" y1="16" x2="380" y2="544" stroke="#C28187" stroke-width="0.6" opacity="0.55" />
+                    <line x1="28" y1="280" x2="732" y2="280" stroke="#D7795E" stroke-width="0.6" opacity="0.55" />
+
+                    <path
+                        d="M326 254 A74 74 0 1 1 434 254 L468 476 L292 476 Z"
+                        stroke="#FDBE57"
+                        stroke-width="1.15"
+                        fill="none"
+                    />
+                    <path
+                        d="M336 250 A62 62 0 1 1 424 250 L452 462 L308 462 Z"
+                        stroke="#FDE786"
+                        stroke-width="0.65"
+                        opacity="0.55"
+                        fill="none"
+                    />
+
+                    <circle cx="380" cy="32" r="3" fill="#FDE786" />
+                    <circle cx="380" cy="528" r="2.5" fill="#A97193" />
+                    <circle cx="132" cy="280" r="2.5" fill="#FDA447" />
+                    <circle cx="628" cy="280" r="2.5" fill="#FCA85C" />
+                    <circle cx="576" cy="212" r="3.5" stroke="#FDD363" stroke-width="1" />
+                    <circle cx="192" cy="346" r="3.5" stroke="#C28187" stroke-width="1" />
+                </svg>
+            </div>
+
+            <header class="relative z-10 flex items-center justify-between px-5 sm:px-9 pt-5 sm:pt-7 pb-3">
+
+                <div class="flex items-center gap-3 min-h-[44px]">
+                    <div id="navbar-logo-target" class="w-[42px] h-[42px] flex items-center justify-center shrink-0 opacity-0 transition-opacity duration-200">
+                        <svg width="42" height="42" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Xavotsav 27 Emblem">
+                            <defs>
+                                <clipPath id="nav-disc-clip">
+                                    <circle cx="110" cy="110" r="86" />
+                                </clipPath>
+                            </defs>
+                            <g clip-path="url(#nav-disc-clip)">
+                                <rect x="20" y="20" width="180" height="180" fill="#1E82B8" />
+                                <path d="M 20 22 L 82 22 L 70 198 L 20 198 Z" fill="#176999" opacity="0.88" />
+                                <path d="M 146 92 L 200 92 L 198 198 L 130 198 Z" fill="#176999" opacity="0.84" />
+                                <path d="M 64 20 L 158 20 L 140 198 L 78 198 Z" fill="#F0904C" opacity="0.98" />
+                                <path d="M 86 20 L 136 20 L 122 196 L 94 196 Z" fill="#FDD363" opacity="0.86" />
+                            </g>
+                            <circle cx="110" cy="110" r="86" stroke="#F7AD6A" stroke-width="2" />
+                            <path
+                                d="M 20 198 C 16 160, 40 144, 62 153 C 75 158, 84 155, 94 140 C 102 128, 106 116, 110 105 C 120 64, 138 42, 156 50 C 178 60, 192 78, 210 94 C 184 110, 162 108, 148 92 C 136 78, 124 82, 116 106 C 110 128, 105 149, 90 162 C 76 174, 60 170, 46 166 C 32 162, 24 178, 20 198 Z"
+                                fill="#221138"
+                            />
+                            <path
+                                d="M 62 88 C 78 84, 94 94, 106 105 C 116 113, 138 122, 172 127 C 144 131, 118 125, 104 115 C 92 106, 78 94, 62 88 Z"
+                                fill="#221138"
+                            />
+                            <circle cx="83" cy="154" r="3.6" fill="#2BC4F3" />
+                            <circle cx="95" cy="139" r="8.6" fill="#2BC4F3" />
+                            <circle cx="104" cy="122" r="5.2" fill="#2BC4F3" />
+                            <circle cx="155" cy="79" r="4.6" fill="#FDE786" />
+                            <circle cx="171" cy="86" r="9.6" fill="#FDD363" />
+                            <circle cx="188" cy="91" r="5.6" fill="#FDE786" />
+                        </svg>
+                    </div>
+                    <span class="font-display text-lg sm:text-xl font-semibold tracking-[0.2em] text-sunset-champagne leading-none">
+                        SXC
+                    </span>
+                </div>
+
+                <p class="hidden md:block text-[10px] font-medium uppercase tracking-[0.26em] text-sunset-rose text-center">
+                    St. Xavier's College (Autonomous), Kolkata
+                </p>
+
+                <div class="flex items-center gap-3">
+                    <button
+                        type="button"
+                        onclick="openModal('bulletin')"
+                        aria-label="Pre-Launch Bulletin"
+                        class="hidden sm:inline-flex hairline-btn px-3.5 text-sunset-amber"
+                    >
+                        !
+                    </button>
+
+                    <div class="w-[48px] h-[48px] rounded-full bg-[#FFFDF7] border border-sunset-amber/80 flex items-center justify-center p-0.5 shrink-0">
+                        <img
+                            src="assets/sxc_logo.svg"
+                            onclick="window.open('https://sxccal.edu', '_blank')"
+                            style="cursor: pointer;"
+                            alt="St. Xavier's College, Kolkata Crest"
+                            class="w-full h-full object-contain"
+                        >
+                    </div>
+                </div>
+            </header>
+
+            <main class="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-5 sm:px-10 py-8">
+
+                <p class="text-[11px] sm:text-xs font-medium uppercase tracking-[0.28em] text-sunset-apricot">
+                    Students' Council Presents
+                </p>
+
+                <h1 class="font-display text-4xl sm:text-6xl md:text-7xl lg:text-[84px] font-semibold tracking-[0.12em] text-sunset-champagne leading-none mt-4">
+                    XAVOTSAV '27
+                </h1>
+
+                <div class="flex items-center justify-center gap-3 sm:gap-5 mt-5">
+                    <span class="w-8 sm:w-14 h-[1px] bg-sunset-terracotta" aria-hidden="true"></span>
+                    <span class="font-serif italic text-xl sm:text-2xl md:text-[28px] font-medium tracking-[0.06em] text-sunset-peach">
+                        Coming Soon
+                    </span>
+                    <span class="w-8 sm:w-14 h-[1px] bg-sunset-terracotta" aria-hidden="true"></span>
+                </div>
+
+                <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.26em] text-sunset-yellow mt-4">
+                    22 & 23 January 2027
+                </p>
+
+                <div class="mt-9 sm:mt-11 w-full max-w-md border-y border-sunset-terracotta/40 py-5" aria-label="Countdown to Xavotsav 27">
+                    <div class="grid grid-cols-4 divide-x divide-sunset-rose/35">
+                        <div class="px-2">
+                            <span id="cd-days" class="font-serif text-3xl sm:text-5xl font-semibold text-sunset-champagne block leading-none tabular-nums">--</span>
+                            <span class="text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.2em] text-sunset-amber mt-2 block">Days</span>
+                        </div>
+                        <div class="px-2">
+                            <span id="cd-hours" class="font-serif text-3xl sm:text-5xl font-semibold text-sunset-champagne block leading-none tabular-nums">--</span>
+                            <span class="text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.2em] text-sunset-gOrange mt-2 block">Hours</span>
+                        </div>
+                        <div class="px-2">
+                            <span id="cd-mins" class="font-serif text-3xl sm:text-5xl font-semibold text-sunset-champagne block leading-none tabular-nums">--</span>
+                            <span class="text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.2em] text-sunset-terracotta mt-2 block">Mins</span>
+                        </div>
+                        <div class="px-2">
+                            <span id="cd-secs" class="font-serif text-3xl sm:text-5xl font-semibold text-sunset-champagne block leading-none tabular-nums">--</span>
+                            <span class="text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.2em] text-sunset-lavender mt-2 block">Secs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] tracking-[0.16em] uppercase text-sunset-rose">
+                    <span>30, Mother Teresa Sarani, Kolkata</span>
+                    <span aria-hidden="true" class="text-sunset-terracotta">/</span>
+                    <a
+                        href="https://www.instagram.com/sxcsc/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-sunset-apricot hover:text-sunset-champagne py-2 inline-block"
+                    >
+                        @sxcsc
+                    </a>
+                </div>
+
+            </main>
+
+            <footer class="relative z-10 flex flex-wrap items-center justify-between gap-2 px-5 sm:px-9 pb-4 sm:pb-6 pt-3 border-t border-sunset-rose/20">
+
+                <button
+                    type="button"
+                    onclick="replayIntroSequence()"
+                    class="quiet-action"
+                >
+                    Replay Intro
+                </button>
+
+                <span class="hidden md:inline-block font-display text-[10px] tracking-[0.3em] uppercase text-sunset-lavender">
+                    Nihil Ultra
+                </span>
+
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <button type="button" onclick="openModal('bulletin')" class="quiet-action sm:hidden">Notices</button>
+                    <button type="button" onclick="openModal('contact')" class="quiet-action">Contact</button>
+                    <button type="button" onclick="openModal('tos')" class="quiet-action">Terms</button>
+                    <button type="button" onclick="openModal('privacy')" class="quiet-action">Privacy</button>
+                </div>
+
+            </footer>
+
+        </div>
+    </div>
+
+    <div id="modal-backdrop" onclick="closeModal()" class="fixed inset-0 bg-[#1B0E11]/80 z-[120] hidden"></div>
+
+    <div
+        id="info-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="info-modal-title"
+        class="fixed inset-0 z-[130] hidden flex items-center justify-center p-4 sm:p-6 pointer-events-none"
+    >
+        <div class="editorial-modal-box w-full max-w-lg max-h-[82vh] overflow-y-auto p-6 sm:p-8 pointer-events-auto">
+            <div class="flex items-center justify-between pb-4 border-b border-sunset-terracotta/35">
+                <h2 id="info-modal-title" class="font-display text-lg sm:text-xl font-semibold tracking-[0.16em] text-sunset-champagne uppercase">
+                    Notice
+                </h2>
+                <button
+                    type="button"
+                    onclick="closeModal()"
+                    aria-label="Close"
+                    class="hairline-btn w-[44px] h-[44px] text-xs"
+                >
+                    X
+                </button>
+            </div>
+
+            <div id="info-modal-body" class="mt-5 space-y-4 text-xs sm:text-sm text-sunset-apricot leading-relaxed"></div>
+        </div>
+    </div>
+
+    <script>
+
+        let pageLoaded = document.readyState === 'complete';
+        let fontsLoaded = false;
+        let introFinished = false;
+
+        window.addEventListener('load', () => { pageLoaded = true; });
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => { fontsLoaded = true; });
+        } else {
+            fontsLoaded = true;
+        }
+
+        function drawFivePointStar(ctx, cx, cy, outerR, innerR, rot, fillStyle) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(rot);
+            ctx.beginPath();
+            for (let i = 0; i < 10; i++) {
+                const r = i % 2 === 0 ? outerR : innerR;
+                const angle = (i * Math.PI) / 5 - Math.PI / 2;
+                const x = Math.cos(angle) * r;
+                const y = Math.sin(angle) * r;
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.fillStyle = fillStyle;
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function cubicBezierPoint(p0, p1, p2, p3, t) {
+            const mt = 1 - t;
+            const mt2 = mt * mt;
+            const mt3 = mt2 * mt;
+            const t2 = t * t;
+            const t3 = t2 * t;
+            return {
+                x: mt3 * p0.x + 3 * mt2 * t * p1.x + 3 * mt * t2 * p2.x + t3 * p3.x,
+                y: mt3 * p0.y + 3 * mt2 * t * p1.y + 3 * mt * t2 * p2.y + t3 * p3.y
+            };
+        }
+
+        function runStage0Stars(onConverge) {
+            const canvas = document.getElementById('preloader-stars-canvas');
+            if (!canvas) {
+                onConverge();
+                return;
+            }
+            const ctx = canvas.getContext('2d');
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            canvas.width = w * dpr;
+            canvas.height = h * dpr;
+            ctx.scale(dpr, dpr);
+
+            const cx = w / 2;
+            const cy = h / 2 - 22;
+
+            const starA = {
+                p0: { x: w + 36, y: h + 28 },
+                p1: { x: w * 0.84, y: h * 0.24 },
+                p2: { x: w * 0.62, y: h * 0.14 },
+                p3: { x: cx, y: cy },
+                trail: []
+            };
+            const starB = {
+                p0: { x: w * 0.78, y: h + 42 },
+                p1: { x: w * 0.34, y: h * 0.68 },
+                p2: { x: w * 0.36, y: h * 0.22 },
+                p3: { x: cx, y: cy },
+                trail: []
+            };
+
+            const duration = 900;
+            const dissolveDuration = 220;
+            const startTime = performance.now();
+
+            function frame(now) {
+                const elapsed = now - startTime;
+                ctx.clearRect(0, 0, w, h);
+
+                if (elapsed < duration) {
+                    const rawT = Math.min(elapsed / duration, 1);
+                    const t = 1 - Math.pow(1 - rawT, 3);
+
+                    [starA, starB].forEach((star, idx) => {
+                        const pt = cubicBezierPoint(star.p0, star.p1, star.p2, star.p3, t);
+                        star.trail.push(pt);
+                        if (star.trail.length > 26) star.trail.shift();
+
+                        for (let i = 1; i < star.trail.length; i++) {
+                            const frac = i / star.trail.length;
+                            ctx.beginPath();
+                            ctx.moveTo(star.trail[i - 1].x, star.trail[i - 1].y);
+                            ctx.lineTo(star.trail[i].x, star.trail[i].y);
+                            ctx.strokeStyle = `rgba(255, 250, 240, ${(frac * 0.94).toFixed(3)})`;
+                            ctx.lineWidth = 1.2 + frac * 5.0;
+                            ctx.lineCap = 'round';
+                            ctx.stroke();
+                        }
+
+                        const rot = rawT * Math.PI * (idx === 0 ? 2.4 : -2.4);
+                        drawFivePointStar(ctx, pt.x, pt.y, 10.5, 4.6, rot, '#FFFDF7');
+                        drawFivePointStar(ctx, pt.x, pt.y, 6.0, 2.7, rot, idx === 0 ? '#FDD363' : '#F0904C');
+                    });
+
+                    requestAnimationFrame(frame);
+                } else if (elapsed < duration + dissolveDuration) {
+                    const fade = 1 - (elapsed - duration) / dissolveDuration;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, 10 + (1 - fade) * 44, 0, Math.PI * 2);
+                    ctx.strokeStyle = `rgba(253, 231, 134, ${(fade * 0.85).toFixed(3)})`;
+                    ctx.lineWidth = 2.0 * fade;
+                    ctx.stroke();
+
+                    drawFivePointStar(ctx, cx, cy, 12 * fade, 5.2 * fade, (1 - fade) * 1.2, `rgba(255, 252, 245, ${fade.toFixed(3)})`);
+                    requestAnimationFrame(frame);
+                } else {
+                    ctx.clearRect(0, 0, w, h);
+                    onConverge();
+                }
+            }
+
+            requestAnimationFrame(frame);
+        }
+
+        function runLogoIntroSequence() {
+            const preloader = document.getElementById('intro-preloader');
+            const actor = document.getElementById('loader-logo-actor');
+            const inner = document.getElementById('loader-svg-inner');
+            const svg = document.getElementById('loader-logo-svg');
+            const caption = document.getElementById('loader-caption');
+            const navTarget = document.getElementById('navbar-logo-target');
+
+            if (!preloader || !actor || !svg) return;
+
+            introFinished = false;
+            preloader.style.display = 'flex';
+            preloader.style.opacity = '1';
+            actor.style.transition = 'opacity 0.25s ease';
+            actor.style.transform = 'none';
+            actor.style.opacity = '0';
+            if (caption) caption.style.opacity = '0';
+            if (navTarget) navTarget.style.opacity = '0';
+
+            svg.classList.remove('step-1-active', 'step-2-active', 'step-3-active');
+            inner.classList.remove('logo-pulsating');
+
+            runStage0Stars(() => {
+                actor.style.opacity = '1';
+                if (caption) caption.style.opacity = '1';
+
+                setTimeout(() => { svg.classList.add('step-1-active'); }, 40);
+
+                setTimeout(() => { svg.classList.add('step-2-active'); }, 640);
+
+                setTimeout(() => { svg.classList.add('step-3-active'); }, 1140);
+
+                setTimeout(() => {
+                    const startHold = Date.now();
+                    inner.classList.add('logo-pulsating');
+
+                    const checkReady = setInterval(() => {
+                        const elapsed = Date.now() - startHold;
+                        if ((pageLoaded && fontsLoaded && elapsed >= 650) || elapsed >= 3500) {
+                            clearInterval(checkReady);
+                            inner.classList.remove('logo-pulsating');
+                            flyLogoToNavbar(preloader, actor, caption, navTarget);
+                        }
+                    }, 80);
+                }, 1600);
+            });
+        }
+
+        function flyLogoToNavbar(preloader, actor, caption, navTarget) {
+            if (introFinished) return;
+            introFinished = true;
+
+            if (caption) caption.style.opacity = '0';
+
+            const actorRect = actor.getBoundingClientRect();
+            const targetRect = navTarget ? navTarget.getBoundingClientRect() : null;
+
+            if (targetRect && targetRect.width > 0) {
+                const dx = (targetRect.left + targetRect.width / 2) - (actorRect.left + actorRect.width / 2);
+                const dy = (targetRect.top + targetRect.height / 2) - (actorRect.top + actorRect.height / 2);
+                const scale = targetRect.width / actorRect.width;
+
+                actor.style.transition = 'transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)';
+                actor.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+            }
+
+            setTimeout(() => {
+                if (navTarget) navTarget.style.opacity = '1';
+                preloader.style.opacity = '0';
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 460);
+            }, 620);
+        }
+
+        function replayIntroSequence() {
+            closeModal();
+            runLogoIntroSequence();
+        }
+
+        function initCosmosCanvas() {
+            const canvas = document.getElementById('cosmos-canvas');
+            const engraving = document.getElementById('poster-engraving');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            const MAX_PARTICLES = 54;
+            const palette = [
+                '253, 231, 134',
+                '253, 211, 99',
+                '253, 190, 87',
+                '240, 144, 76',
+                '194, 129, 135',
+                '169, 113, 147'
+            ];
+
+            let particles = [];
+            let lastSpawn = 0;
+            let rafId = null;
+            let viewW = window.innerWidth;
+            let viewH = window.innerHeight;
+
+            function resizeCanvas() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                viewW = window.innerWidth;
+                viewH = window.innerHeight;
+                canvas.width = Math.floor(viewW * dpr);
+                canvas.height = Math.floor(viewH * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas, { passive: true });
+
+            function ensureRunning() {
+                if (!rafId) rafId = requestAnimationFrame(animate);
+            }
+
+            function spawnCosmicMotes(x, y) {
+                const now = performance.now();
+                if (now - lastSpawn < 24) return;
+                lastSpawn = now;
+
+                for (let c = 0; c < 2; c++) {
+                    if (particles.length >= MAX_PARTICLES) particles.shift();
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = 0.25 + Math.random() * 0.72;
+                    particles.push({
+                        x: x + (Math.random() - 0.5) * 8,
+                        y: y + (Math.random() - 0.5) * 8,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 0.14,
+                        curl: (Math.random() - 0.5) * 0.032,
+                        size: 1.8 + Math.random() * 2.5,
+                        isStar: Math.random() > 0.58,
+                        rot: Math.random() * Math.PI,
+                        alpha: 0.88,
+                        decay: 0.015 + Math.random() * 0.01,
+                        color: palette[Math.floor(Math.random() * palette.length)]
+                    });
+                }
+                ensureRunning();
+            }
+
+            window.addEventListener('pointermove', (e) => {
+                spawnCosmicMotes(e.clientX, e.clientY);
+
+                if (engraving && viewW >= 768 && e.pointerType === 'mouse') {
+                    const nx = (e.clientX / viewW - 0.5) * -12;
+                    const ny = (e.clientY / viewH - 0.5) * -12;
+                    engraving.style.transform = `translate3d(${nx.toFixed(1)}px, ${ny.toFixed(1)}px, 0)`;
+                }
+            }, { passive: true });
+
+            window.addEventListener('touchstart', (e) => {
+                if (e.touches && e.touches[0]) spawnCosmicMotes(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+
+            window.addEventListener('touchmove', (e) => {
+                if (e.touches && e.touches[0]) spawnCosmicMotes(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+
+            function animate() {
+                ctx.clearRect(0, 0, viewW, viewH);
+
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    const nvx = p.vx * Math.cos(p.curl) - p.vy * Math.sin(p.curl);
+                    const nvy = p.vx * Math.sin(p.curl) + p.vy * Math.cos(p.curl);
+                    p.vx = nvx * 0.985;
+                    p.vy = nvy * 0.985;
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.rot += 0.028;
+                    p.alpha -= p.decay;
+
+                    if (p.alpha <= 0.01) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+
+                    for (let j = i - 1; j >= Math.max(0, i - 8); j--) {
+                        const q = particles[j];
+                        const dx = p.x - q.x;
+                        const dy = p.y - q.y;
+                        const distSq = dx * dx + dy * dy;
+                        if (distSq < 5600) {
+                            const lineAlpha = Math.min(p.alpha, q.alpha) * (1 - Math.sqrt(distSq) / 75) * 0.42;
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(q.x, q.y);
+                            ctx.strokeStyle = `rgba(253, 190, 87, ${lineAlpha.toFixed(3)})`;
+                            ctx.lineWidth = 0.8;
+                            ctx.stroke();
+                        }
+                    }
+
+                    if (p.isStar) {
+                        drawFivePointStar(ctx, p.x, p.y, p.size * 1.45, p.size * 0.62, p.rot, `rgba(${p.color}, ${p.alpha.toFixed(3)})`);
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.size * 0.65, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(${p.color}, ${p.alpha.toFixed(3)})`;
+                        ctx.fill();
+                    }
+                }
+
+                if (particles.length > 0) rafId = requestAnimationFrame(animate);
+                else rafId = null;
+            }
+        }
+
+        function initCountdown() {
+            const targetTime = new Date('2027-01-22T09:00:00+05:30').getTime();
+            const dEl = document.getElementById('cd-days');
+            const hEl = document.getElementById('cd-hours');
+            const mEl = document.getElementById('cd-mins');
+            const sEl = document.getElementById('cd-secs');
+            if (!dEl || !hEl || !mEl || !sEl) return;
+
+            function tick() {
+                const diff = Math.max(0, targetTime - Date.now());
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const mins = Math.floor((diff / (1000 * 60)) % 60);
+                const secs = Math.floor((diff / 1000) % 60);
+
+                dEl.textContent = String(days).padStart(2, '0');
+                hEl.textContent = String(hours).padStart(2, '0');
+                mEl.textContent = String(mins).padStart(2, '0');
+                sEl.textContent = String(secs).padStart(2, '0');
+            }
+            tick();
+            setInterval(tick, 1000);
+        }
+
+        function openModal(type) {
+            const titleEl = document.getElementById('info-modal-title');
+            const bodyEl = document.getElementById('info-modal-body');
+
+            if (type === 'bulletin') {
+                titleEl.textContent = 'Pre-Launch Bulletin';
+                bodyEl.innerHTML = `
+                    <div class="pb-4 border-b border-sunset-rose/25">
+                        <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-sunset-amber block">22 Dec 2026</span>
+                        <p class="font-serif text-lg text-sunset-champagne mt-1">Dates Confirmed : 22 & 23 January 2027</p>
+                        <p class="mt-1">St. Xavier's College (Autonomous), Kolkata will host Xavotsav '27 at 30, Mother Teresa Sarani.</p>
+                    </div>
+                    <div>
+                        <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-sunset-lavender block">Upcoming</span>
+                        <p class="font-serif text-lg text-sunset-champagne mt-1">Theme Reveal & Registrations</p>
+                        <p class="mt-1">The official edition theme, event directory, and contingent registration portal will open shortly. Follow @sxcsc for updates.</p>
+                    </div>
+                `;
+            } else if (type === 'contact') {
+                titleEl.textContent = 'Students\' Council';
+                bodyEl.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="pb-3 border-b border-sunset-rose/25 flex items-center justify-between gap-3">
+                            <div>
+                                <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-sunset-amber block">General Secretary : Sania Rahaman</span>
+                                <span class="text-sunset-champagne block mt-0.5">gsec@sxccal.edu</span>
+                                <span class="text-sunset-rose text-xs block mt-0.5">+91 83918 70993</span>
+                            </div>
+                            <button type="button" onclick="copyText('gsec@sxccal.edu', this)" class="hairline-btn px-3 text-[10px]">Copy</button>
+                        </div>
+                        <div class="pb-3 border-b border-sunset-rose/25 flex items-center justify-between gap-3">
+                            <div>
+                                <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-sunset-terracotta block">Asst. General Secretary : Didrika Haldar</span>
+                                <span class="text-sunset-champagne block mt-0.5">+91 93305 50035</span>
+                            </div>
+                            <button type="button" onclick="copyText('+91 93305 50035', this)" class="hairline-btn px-3 text-[10px]">Copy</button>
+                        </div>
+                        <p class="text-xs text-sunset-rose pt-1">
+                            Room 102, Jubilee Building, 30 Mother Teresa Sarani, St. Xavier's College (Autonomous), Kolkata 700016.
+                        </p>
+                    </div>
+                `;
+            } else if (type === 'tos') {
+                titleEl.textContent = 'Terms of Service';
+                bodyEl.innerHTML = `
+                    <p><strong class="text-sunset-champagne">1. Scope:</strong> This page serves as the official pre-launch announcement for Xavotsav '27 (22nd and 23rd January 2027), organized by the St. Xavier's College Students' Council, Kolkata.</p>
+                    <p><strong class="text-sunset-champagne">2. Eligibility:</strong> Formal event registrations, once opened, will remain restricted to bonafide college and university students carrying valid institutional identity cards.</p>
+                    <p><strong class="text-sunset-champagne">3. Authority:</strong> All schedules, announcements, and regulations are governed solely by St. Xavier's College (Autonomous), Kolkata.</p>
+                `;
+            } else {
+                titleEl.textContent = 'Privacy Policy';
+                bodyEl.innerHTML = `
+                    <p><strong class="text-sunset-champagne">1. Zero Tracking:</strong> This Coming Soon page collects no personal data, cookies, or third-party analytics.</p>
+                    <p><strong class="text-sunset-champagne">2. Correspondence:</strong> Direct emails or calls made to the Students' Council desk are handled solely for official Xavotsav '27 festival inquiries.</p>
+                `;
+            }
+
+            document.getElementById('modal-backdrop').classList.remove('hidden');
+            document.getElementById('info-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            const backdrop = document.getElementById('modal-backdrop');
+            const modal = document.getElementById('info-modal');
+            if (backdrop) backdrop.classList.add('hidden');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function copyText(value, btn) {
+            const temp = document.createElement('textarea');
+            temp.value = value;
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'fixed';
+            temp.style.left = '-9999px';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+            } catch (err) {
+
+            }
+            document.body.removeChild(temp);
+
+            if (btn) {
+                const prev = btn.textContent;
+                btn.textContent = 'Copied';
+                setTimeout(() => { btn.textContent = prev; }, 1400);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initCosmosCanvas();
+            initCountdown();
+            runLogoIntroSequence();
+
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeModal();
+            });
+        });
+    </script>
+</body>
+</html>
